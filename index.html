@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>العملية ٣ : مصالحة النونو 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --pink-50: #fff0f6;
+        --pink-100: #ffe0ef;
+        --pink-200: #ffc2df;
+        --pink-300: #ff9ec9;
+        --pink-400: #ff7ab5;
+        --pink-500: #ff5a9e;
+        --pink-600: #e8438a;
+        --green: #4caf7a;
+        --green-hover: #3d9a68;
+        --red: #ff6b7a;
+        --red-hover: #e85565;
+        --text: #5c2d4a;
+        --shadow: 0 12px 40px rgba(255, 90, 158, 0.25);
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        font-family: "Tajawal", sans-serif;
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #ffe8f2 0%,
+          #ffd6eb 30%,
+          #ffc4e3 60%,
+          #ffb8de 100%
+        );
+        min-height: 100vh;
+        position: relative;
+      }
+
+      /* Floating hearts background */
+      .hearts-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .heart-float {
+        position: absolute;
+        font-size: 1.2rem;
+        opacity: 0.35;
+        animation: floatUp linear infinite;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.35;
+        }
+        90% {
+          opacity: 0.35;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .sparkle {
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        animation: twinkle 2s ease-in-out infinite;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.5);
+        }
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+
+      .screen {
+        display: none;
+        width: 100%;
+        max-width: 480px;
+        animation: fadeIn 0.6s ease;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px);
+        border-radius: 28px;
+        padding: 2.5rem 2rem;
+        box-shadow: var(--shadow);
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(255, 192, 224, 0.3) 0%,
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+
+      .card > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+        font-weight: 800;
+        color: var(--pink-600);
+        margin-bottom: 0.5rem;
+        line-height: 1.4;
+      }
+
+      .subtitle {
+        font-size: 0.95rem;
+        color: var(--pink-400);
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+      }
+
+      .question {
+        font-size: clamp(1.3rem, 4vw, 1.6rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+      }
+
+      .message {
+        font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+        font-weight: 600;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        color: var(--text);
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border: 2px solid var(--pink-200);
+        border-radius: 16px;
+        font-family: inherit;
+        font-size: 1.1rem;
+        text-align: center;
+        background: white;
+        color: var(--text);
+        transition: border-color 0.3s, box-shadow 0.3s;
+        direction: rtl;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: var(--pink-400);
+        box-shadow: 0 0 0 4px rgba(255, 122, 181, 0.2);
+      }
+
+      input[type="text"]::placeholder {
+        color: var(--pink-300);
+      }
+
+      .hint {
+        font-size: 0.85rem;
+        color: var(--pink-400);
+        margin-top: 0.5rem;
+      }
+
+      .error-msg {
+        color: var(--red);
+        font-size: 0.9rem;
+        margin-top: 0.75rem;
+        display: none;
+      }
+
+      .error-msg.show {
+        display: block;
+        animation: shake 0.4s ease;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-8px);
+        }
+        75% {
+          transform: translateX(8px);
+        }
+      }
+
+      .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .btn {
+        font-family: inherit;
+        font-size: 1.15rem;
+        font-weight: 700;
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        min-width: 200px;
+        position: relative;
+      }
+
+      .btn:active {
+        transform: scale(0.96);
+      }
+
+      .btn-green {
+        background: linear-gradient(135deg, var(--green), #5ec98f);
+        color: white;
+        box-shadow: 0 6px 20px rgba(76, 175, 122, 0.4);
+      }
+
+      .btn-green:hover {
+        background: linear-gradient(135deg, var(--green-hover), var(--green));
+        box-shadow: 0 8px 28px rgba(76, 175, 122, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .btn-green.enlarged {
+        min-width: 260px;
+        padding: 1.25rem 3rem;
+        font-size: 1.35rem;
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 6px 20px rgba(76, 175, 122, 0.4);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 10px 32px rgba(76, 175, 122, 0.6);
+        }
+      }
+
+      .btn-red {
+        background: linear-gradient(135deg, var(--red), #ff8a96);
+        color: white;
+        box-shadow: 0 6px 20px rgba(255, 107, 122, 0.35);
+        transition: left 0.22s cubic-bezier(0.34, 1.4, 0.64, 1),
+          top 0.22s cubic-bezier(0.34, 1.4, 0.64, 1), transform 0.2s ease,
+          opacity 0.35s ease;
+      }
+
+      .btn-red:hover {
+        background: linear-gradient(135deg, var(--red-hover), var(--red));
+      }
+
+      .btn-red.dodging {
+        animation: dodgeWiggle 0.35s ease;
+      }
+
+      @keyframes dodgeWiggle {
+        0%,
+        100% {
+          transform: rotate(0deg) scale(1);
+        }
+        25% {
+          transform: rotate(-8deg) scale(0.95);
+        }
+        75% {
+          transform: rotate(8deg) scale(1.05);
+        }
+      }
+
+      .btn-red.hidden {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0) rotate(180deg);
+      }
+
+      .btn-area {
+        position: relative;
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        width: 100%;
+      }
+
+      .btn-area.escape-mode {
+        min-height: auto;
+        overflow: visible;
+      }
+
+      .btn-red.escape {
+        position: fixed;
+        z-index: 50;
+        user-select: none;
+        touch-action: none;
+        display: none;
+      }
+
+      .btn-red.escape.active {
+        display: block;
+      }
+
+      .dodge-bubble {
+        position: fixed;
+        background: white;
+        color: var(--pink-600);
+        font-size: 0.9rem;
+        font-weight: 800;
+        padding: 0.45rem 0.85rem;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(255, 90, 158, 0.25);
+        pointer-events: none;
+        z-index: 4;
+        animation: bubblePop 0.9s ease forwards;
+        white-space: nowrap;
+      }
+
+      @keyframes bubblePop {
+        0% {
+          opacity: 0;
+          transform: scale(0.5) translateY(8px);
+        }
+        20% {
+          opacity: 1;
+          transform: scale(1.08) translateY(0);
+        }
+        80% {
+          opacity: 1;
+          transform: scale(1) translateY(-6px);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.9) translateY(-18px);
+        }
+      }
+
+      .green-hint {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        margin-bottom: 0.75rem;
+        animation: fadeIn 0.6s ease;
+      }
+
+      .green-hint.show {
+        display: flex;
+      }
+
+      .bribe-text {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--pink-600);
+        line-height: 1.7;
+        max-width: 320px;
+      }
+
+      .arrow-pointer {
+        font-size: 2.5rem;
+        animation: bounce 0.8s ease infinite;
+        line-height: 1;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Popup overlay */
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(92, 45, 74, 0.45);
+        backdrop-filter: blur(6px);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .overlay.active {
+        display: flex;
+      }
+
+      .popup {
+        background: white;
+        border-radius: 24px;
+        padding: 2rem 1.75rem;
+        max-width: 380px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(255, 90, 158, 0.35);
+        border: 2px solid var(--pink-100);
+        animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .popup-text {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+      }
+
+      /* Happy page */
+      .sticker-happy {
+        font-size: 6rem;
+        margin-bottom: 1rem;
+        animation: wiggle 1s ease-in-out infinite;
+      }
+
+      @keyframes wiggle {
+        0%,
+        100% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(5deg);
+        }
+      }
+
+      /* Final page */
+      .final-hearts {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .final-heart {
+        position: absolute;
+        font-size: 1.5rem;
+        animation: heartPulse 1.5s ease-in-out infinite;
+      }
+
+      @keyframes heartPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+      }
+
+      .final-message {
+        font-size: clamp(1.2rem, 4vw, 1.5rem);
+        font-weight: 800;
+        color: var(--pink-600);
+        line-height: 1.8;
+        margin: 1.5rem 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      .chubby-girl {
+        width: min(260px, 85vw);
+        height: auto;
+        margin: 1rem auto;
+        position: relative;
+        z-index: 2;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(255, 90, 158, 0.25);
+      }
+
+      .ribbon {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+        color: white;
+        padding: 0.25rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      @media (max-width: 400px) {
+        .card {
+          padding: 2rem 1.25rem;
+        }
+
+        .btn {
+          min-width: 180px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+      <!-- Screen 1: Password -->
+      <div class="screen active" id="screen1">
+        <div class="card">
+          <span class="ribbon">💕 للنونو بس 💕</span>
+          <h1>العملية ٣ : مصالحة النونو</h1>
+          <p class="subtitle">مستحيلة... بس مع النونو كل حاجة possible 😊</p>
+          <p class="question">انتي ايه ؟</p>
+          <div class="input-group">
+            <input
+              type="text"
+              id="passwordInput"
+              placeholder="اكتبي هنا..."
+              autocomplete="off"
+            />
+            <p class="hint">💡 hint: انتي نونتي 🥺</p>
+            <p class="error-msg" id="errorMsg">مش كدة يا نونو 😅 جربي تاني</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 2: Apology -->
+      <div class="screen" id="screen2">
+        <div class="card">
+          <p class="message">
+            ياتي مقدرش على زعل نونتي ابدا ولا اني ادايقها، صلوحة بقى 💕
+          </p>
+          <div class="buttons">
+            <button class="btn btn-green" onclick="acceptForgiveness()">
+              💚 صلوحة
+            </button>
+            <button class="btn btn-red" onclick="showPopup1()">لا</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 3: Escape buttons -->
+      <div class="screen" id="screen3">
+        <div class="card">
+          <p class="message">
+            مقردش ياتي اسيب النونو زعلانة لازم اصالحها 🥺
+          </p>
+          <div class="btn-area escape-mode" id="btnArea">
+            <div class="green-hint" id="greenHint">
+              <p class="bribe-text">
+                هجيبلك ميكس فروالة واعتني بيكي كويس خالص مالص 🥺
+              </p>
+              <div class="arrow-pointer">👇</div>
+            </div>
+            <button
+              class="btn btn-green"
+              id="greenBtnEscape"
+              onclick="acceptForgiveness()"
+            >
+              💚 صلوحة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 4: Happy -->
+      <div class="screen" id="screen4">
+        <div class="card">
+          <div class="sticker-happy">🥰</div>
+          <p class="message">ييييييييييييييييييي 🎉💕</p>
+          <button class="btn btn-green" onclick="showSecret()">
+            قربي ودنك اقولك على سر 🤫
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 5: Final -->
+      <div class="screen" id="screen5">
+        <div class="card" style="position: relative; min-height: 380px">
+          <div class="final-hearts" id="finalHearts"></div>
+          <p class="final-message">
+            انتي مسكرة خالص مالص مالص مالص 💕
+          </p>
+          <img
+            class="chubby-girl"
+            src="assets/cheek-pinch.gif"
+            alt="بنت لطيفة خدودها بتتلم"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup 1 -->
+    <div class="overlay" id="popup1">
+      <div class="popup">
+        <p class="popup-text">ليه ياتي 😞</p>
+        <div class="buttons">
+          <button class="btn btn-green" onclick="acceptForgiveness()">
+            💚 صلوحة
+          </button>
+          <button class="btn btn-red" onclick="showScreen3()">
+            هو كدة عشان زعلتني
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup 2 (timeout) -->
+    <div class="overlay" id="popup2">
+      <div class="popup">
+        <p class="popup-text">خلاص بقى 🥺</p>
+        <button class="btn btn-green" onclick="acceptForgiveness()">
+          💚 صلوحة
+        </button>
+      </div>
+    </div>
+
+    <button class="btn btn-red escape" id="redBtnEscape">لا</button>
+
+    <script>
+      const VALID_ANSWERS = ["نونتك", "نونة فينك"];
+      const ESCAPES_NEEDED = 5;
+      const DODGE_COOLDOWN_MS = 450;
+      const DODGE_TAUNTS = [
+        "هههه 😝",
+        "مش هتقدري!",
+        "يلا كمان مرة!",
+        "قربتي بس!",
+        "آخر مرة بجد!",
+      ];
+      let escapeAttempts = 0;
+      let canDodge = true;
+      let timeoutTimer = null;
+      let escapeHandlers = null;
+
+      // Background hearts
+      function createBackgroundHearts() {
+        const bg = document.getElementById("heartsBg");
+        const hearts = ["💕", "💖", "💗", "🩷", "♥️", "💝"];
+        for (let i = 0; i < 18; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart-float";
+          heart.textContent = hearts[i % hearts.length];
+          heart.style.left = Math.random() * 100 + "%";
+          heart.style.animationDuration = 8 + Math.random() * 12 + "s";
+          heart.style.animationDelay = Math.random() * 10 + "s";
+          heart.style.fontSize = 0.8 + Math.random() * 1.2 + "rem";
+          bg.appendChild(heart);
+        }
+
+        for (let i = 0; i < 25; i++) {
+          const sparkle = document.createElement("div");
+          sparkle.className = "sparkle";
+          sparkle.style.left = Math.random() * 100 + "%";
+          sparkle.style.top = Math.random() * 100 + "%";
+          sparkle.style.animationDelay = Math.random() * 3 + "s";
+          document.body.appendChild(sparkle);
+        }
+      }
+
+      createBackgroundHearts();
+
+      // Screen navigation
+      function showScreen(id) {
+        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        closeAllPopups();
+      }
+
+      function closeAllPopups() {
+        document.querySelectorAll(".overlay").forEach((o) => o.classList.remove("active"));
+      }
+
+      // Password check
+      const passwordInput = document.getElementById("passwordInput");
+      const errorMsg = document.getElementById("errorMsg");
+
+      function normalizeText(text) {
+        return text.trim().replace(/\s+/g, " ");
+      }
+
+      function checkPassword() {
+        const value = normalizeText(passwordInput.value);
+        if (VALID_ANSWERS.some((a) => normalizeText(a) === value)) {
+          errorMsg.classList.remove("show");
+          showScreen("screen2");
+        } else if (value.length > 0) {
+          errorMsg.classList.add("show");
+        }
+      }
+
+      passwordInput.addEventListener("input", checkPassword);
+      passwordInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkPassword();
+      });
+
+      // Popup 1
+      function showPopup1() {
+        document.getElementById("popup1").classList.add("active");
+      }
+
+      // Screen 3 with escaping button
+      function showScreen3() {
+        closeAllPopups();
+        escapeAttempts = 0;
+        showScreen("screen3");
+        setupEscapeButton();
+      }
+
+      function cleanupEscapeButton() {
+        const redBtn = document.getElementById("redBtnEscape");
+        redBtn.classList.remove("active", "hidden", "dodging");
+
+        if (escapeHandlers) {
+          document.removeEventListener("mousemove", escapeHandlers.onMove);
+          document.removeEventListener("touchmove", escapeHandlers.onTouch);
+          redBtn.removeEventListener("mouseenter", escapeHandlers.onEnter);
+          redBtn.removeEventListener("touchstart", escapeHandlers.onTouchStart);
+          redBtn.removeEventListener("click", escapeHandlers.onClick);
+          escapeHandlers = null;
+        }
+      }
+
+      function centerEscapeButton(redBtn) {
+        const margin = 12;
+        const maxX = window.innerWidth - redBtn.offsetWidth - margin * 2;
+        const maxY = window.innerHeight - redBtn.offsetHeight - margin * 2;
+        redBtn.style.left = margin + maxX / 2 + "px";
+        redBtn.style.top = margin + maxY / 2 + "px";
+      }
+
+      function showDodgeBubble(redBtn, text) {
+        const bubble = document.createElement("div");
+        bubble.className = "dodge-bubble";
+        bubble.textContent = text;
+        const rect = redBtn.getBoundingClientRect();
+        bubble.style.left = rect.left + "px";
+        bubble.style.top = Math.max(8, rect.top - 42) + "px";
+        document.body.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 900);
+      }
+
+      function finishEscapeRound(redBtn, greenBtn, greenHint) {
+        redBtn.classList.add("hidden");
+        redBtn.classList.remove("active");
+        cleanupEscapeButton();
+        greenHint.classList.add("show");
+        greenBtn.classList.add("enlarged");
+
+        if (timeoutTimer) clearTimeout(timeoutTimer);
+        timeoutTimer = setTimeout(() => {
+          document.getElementById("popup2").classList.add("active");
+        }, 5000);
+      }
+
+      function setupEscapeButton() {
+        cleanupEscapeButton();
+
+        const redBtn = document.getElementById("redBtnEscape");
+        const greenHint = document.getElementById("greenHint");
+        const greenBtn = document.getElementById("greenBtnEscape");
+
+        escapeAttempts = 0;
+        canDodge = true;
+        redBtn.classList.remove("hidden", "dodging");
+        redBtn.classList.add("active");
+        greenHint.classList.remove("show");
+        greenBtn.classList.remove("enlarged");
+
+        if (timeoutTimer) clearTimeout(timeoutTimer);
+        timeoutTimer = null;
+
+        requestAnimationFrame(() => centerEscapeButton(redBtn));
+
+        function dodgeFrom(pointerX, pointerY) {
+          if (escapeAttempts >= ESCAPES_NEEDED || !canDodge) return false;
+
+          const rect = redBtn.getBoundingClientRect();
+          const btnCenterX = rect.left + rect.width / 2;
+          const btnCenterY = rect.top + rect.height / 2;
+          const dist = Math.hypot(pointerX - btnCenterX, pointerY - btnCenterY);
+
+          if (dist > 110) return false;
+
+          canDodge = false;
+          escapeAttempts++;
+
+          let dx = btnCenterX - pointerX;
+          let dy = btnCenterY - pointerY;
+          const len = Math.hypot(dx, dy) || 1;
+          dx /= len;
+          dy /= len;
+
+          const jump = 90 + Math.random() * 80;
+          const margin = 12;
+          const maxX = window.innerWidth - redBtn.offsetWidth - margin;
+          const maxY = window.innerHeight - redBtn.offsetHeight - margin;
+
+          let newX =
+            (parseFloat(redBtn.style.left) || rect.left) +
+            dx * jump +
+            (Math.random() - 0.5) * 40;
+          let newY =
+            (parseFloat(redBtn.style.top) || rect.top) +
+            dy * jump +
+            (Math.random() - 0.5) * 40;
+
+          newX = Math.max(margin, Math.min(maxX, newX));
+          newY = Math.max(margin, Math.min(maxY, newY));
+
+          redBtn.style.left = newX + "px";
+          redBtn.style.top = newY + "px";
+          redBtn.classList.add("dodging");
+          setTimeout(() => redBtn.classList.remove("dodging"), 350);
+
+          showDodgeBubble(
+            redBtn,
+            DODGE_TAUNTS[Math.min(escapeAttempts - 1, DODGE_TAUNTS.length - 1)]
+          );
+
+          if (escapeAttempts >= ESCAPES_NEEDED) {
+            setTimeout(() => {
+              finishEscapeRound(redBtn, greenBtn, greenHint);
+            }, 320);
+          } else {
+            setTimeout(() => {
+              canDodge = true;
+            }, DODGE_COOLDOWN_MS);
+          }
+
+          return true;
+        }
+
+        const onMove = (e) => dodgeFrom(e.clientX, e.clientY);
+        const onTouch = (e) => {
+          const touch = e.touches[0];
+          if (touch) dodgeFrom(touch.clientX, touch.clientY);
+        };
+        const onEnter = (e) => dodgeFrom(e.clientX, e.clientY);
+        const onTouchStart = (e) => {
+          e.preventDefault();
+          const touch = e.touches[0];
+          if (touch) dodgeFrom(touch.clientX, touch.clientY);
+        };
+        const onClick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (escapeAttempts < ESCAPES_NEEDED) {
+            dodgeFrom(
+              e.clientX || redBtn.getBoundingClientRect().left,
+              e.clientY || redBtn.getBoundingClientRect().top
+            );
+          }
+        };
+
+        document.addEventListener("mousemove", onMove);
+        document.addEventListener("touchmove", onTouch, { passive: true });
+        redBtn.addEventListener("mouseenter", onEnter);
+        redBtn.addEventListener("touchstart", onTouchStart, { passive: false });
+        redBtn.addEventListener("click", onClick);
+
+        escapeHandlers = { onMove, onTouch, onEnter, onTouchStart, onClick };
+      }
+
+      // Accept forgiveness
+      function acceptForgiveness() {
+        if (timeoutTimer) {
+          clearTimeout(timeoutTimer);
+          timeoutTimer = null;
+        }
+        cleanupEscapeButton();
+        document.getElementById("redBtnEscape").classList.add("hidden");
+        closeAllPopups();
+        showScreen("screen4");
+      }
+
+      // Secret page
+      function showSecret() {
+        showScreen("screen5");
+        createFinalHearts();
+      }
+
+      function createFinalHearts() {
+        const container = document.getElementById("finalHearts");
+        container.innerHTML = "";
+        const hearts = ["💕", "💖", "💗", "🩷", "♥️", "💝", "💓", "🌸"];
+        for (let i = 0; i < 40; i++) {
+          const heart = document.createElement("div");
+          heart.className = "final-heart";
+          heart.textContent = hearts[i % hearts.length];
+          heart.style.left = Math.random() * 90 + 5 + "%";
+          heart.style.top = Math.random() * 90 + 5 + "%";
+          heart.style.fontSize = 0.8 + Math.random() * 1.5 + "rem";
+          heart.style.animationDelay = Math.random() * 2 + "s";
+          container.appendChild(heart);
+        }
+      }
+    </script>
+  </body>
+</html>
