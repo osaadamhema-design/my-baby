@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
@@ -187,7 +187,7 @@
         font-size: 0.95rem;
         color: var(--pink-400);
         margin-bottom: 1.5rem;
-        font-weight: 500;
+        font-weight: 500;f
       }
 
       .question {
@@ -597,7 +597,7 @@
         <div class="card">
           <span class="ribbon">💕 للنونو بس 💕</span>
           <h1>العملية ٣ : مصالحة النونو</h1>
-          <p class="subtitle">مستحيلة... بس مع النونو كل حاجة possible 😊</p>
+          <p class="subtitle">فينك ميقدرش على زعل نونته ياتي 🥺</p>
           <p class="question">انتي ايه ؟</p>
           <div class="input-group">
             <input
@@ -606,8 +606,7 @@
               placeholder="اكتبي هنا..."
               autocomplete="off"
             />
-            <p class="hint">💡 hint: انتي نونتي 🥺</p>
-            <p class="error-msg" id="errorMsg">مش كدة يا نونو 😅 جربي تاني</p>
+            <p class="error-msg" id="errorMsg">مش دي يا نونو 😅</p>
           </div>
         </div>
       </div>
@@ -630,9 +629,7 @@
       <!-- Screen 3: Escape buttons -->
       <div class="screen" id="screen3">
         <div class="card">
-          <p class="message">
-            مقردش ياتي اسيب النونو زعلانة لازم اصالحها 🥺
-          </p>
+          <p class="message">مقردش ياتي اسيب النونو زعلانة لازم اصالحها 🥺</p>
           <div class="btn-area escape-mode" id="btnArea">
             <div class="green-hint" id="greenHint">
               <p class="bribe-text">
@@ -666,9 +663,7 @@
       <div class="screen" id="screen5">
         <div class="card" style="position: relative; min-height: 380px">
           <div class="final-hearts" id="finalHearts"></div>
-          <p class="final-message">
-            انتي مسكرة خالص مالص مالص مالص 💕
-          </p>
+          <p class="final-message">انتي مسكرة خالص مالص مالص مالص 💕</p>
           <img
             class="chubby-girl"
             src="assets/cheek-pinch.gif"
@@ -710,11 +705,11 @@
       const ESCAPES_NEEDED = 5;
       const DODGE_COOLDOWN_MS = 450;
       const DODGE_TAUNTS = [
-        "هههه 😝",
-        "مش هتقدري!",
-        "يلا كمان مرة!",
-        "قربتي بس!",
-        "آخر مرة بجد!",
+        "😞😞",
+        "لا ياتي مقدرش🥺",
+        "لا يا كميلة 🥺",
+        "مقدرش يا قلبي 🥺🩷",
+        "لا ياتي 🩷🩷",
       ];
       let escapeAttempts = 0;
       let canDodge = true;
@@ -750,13 +745,17 @@
 
       // Screen navigation
       function showScreen(id) {
-        document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.remove("active"));
         document.getElementById(id).classList.add("active");
         closeAllPopups();
       }
 
       function closeAllPopups() {
-        document.querySelectorAll(".overlay").forEach((o) => o.classList.remove("active"));
+        document
+          .querySelectorAll(".overlay")
+          .forEach((o) => o.classList.remove("active"));
       }
 
       // Password check
@@ -903,7 +902,7 @@
 
           showDodgeBubble(
             redBtn,
-            DODGE_TAUNTS[Math.min(escapeAttempts - 1, DODGE_TAUNTS.length - 1)]
+            DODGE_TAUNTS[Math.min(escapeAttempts - 1, DODGE_TAUNTS.length - 1)],
           );
 
           if (escapeAttempts >= ESCAPES_NEEDED) {
@@ -936,7 +935,7 @@
           if (escapeAttempts < ESCAPES_NEEDED) {
             dodgeFrom(
               e.clientX || redBtn.getBoundingClientRect().left,
-              e.clientY || redBtn.getBoundingClientRect().top
+              e.clientY || redBtn.getBoundingClientRect().top,
             );
           }
         };
